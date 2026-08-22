@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import CommentCreateView, CommentListView, CommentDetailView, CommentDeleteView
+from .views import CommentCreateView, CommentListView, CommentDetailView, CommentDeleteView, CommentUpdateView
 
 
 urlpatterns = [
@@ -14,6 +14,13 @@ urlpatterns = [
     'delete/<int:pk>/',
     CommentDeleteView.as_view(),
     name='comment_delete'
-),
+    ),
+    path(
+        'update/<int:pk>/',
+        CommentUpdateView.as_view(),
+        name='comment_update'
+    ),
+
+
 
 ]

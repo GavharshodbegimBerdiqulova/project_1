@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'blog',
     'comments',
 ]
+AUTH_USER_MODEL = 'user.CustomUser'
 
 
 # ============================================================

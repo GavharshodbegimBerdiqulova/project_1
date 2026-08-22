@@ -1,4 +1,9 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import (
+    render,
+    redirect,
+    get_object_or_404
+)
+
 from django.views import View
 
 from .models import Comment
@@ -8,16 +13,26 @@ from blog.models import Post
 class CommentCreateView(View):
 
     def get(self, request, post_id):
-        post = get_object_or_404(Post, id=post_id)
+
+        post = get_object_or_404(
+            Post,
+            id=post_id
+        )
 
         return render(
             request,
             'comments/comment_form.html',
-            {'post': post}
+            {
+                'post': post
+            }
         )
 
     def post(self, request, post_id):
-        post = get_object_or_404(Post, id=post_id)
+
+        post = get_object_or_404(
+            Post,
+            id=post_id
+        )
 
         content = request.POST.get('content')
 
@@ -27,14 +42,24 @@ class CommentCreateView(View):
             content=content
         )
 
-        return redirect('blog:post_detail', slug=post.slug)
+        return redirect(
+            'blog:post_detail',
+            slug=post.slug
+        )
+
 
 class CommentListView(View):
 
     def get(self, request, post_id):
-        post = get_object_or_404(Post, id=post_id)
 
-        comments = Comment.objects.filter(post=post).order_by('-created_at')
+        post = get_object_or_404(
+            Post,
+            id=post_id
+        )
+
+        comments = Comment.objects.filter(
+            post=post
+        ).order_by('-created_at')
 
         return render(
             request,
@@ -44,10 +69,16 @@ class CommentListView(View):
                 'comments': comments
             }
         )
+
+
 class CommentDetailView(View):
 
     def get(self, request, pk):
-        comment = get_object_or_404(Comment, pk=pk)
+
+        comment = get_object_or_404(
+            Comment,
+            pk=pk
+        )
 
         return render(
             request,
@@ -57,9 +88,11 @@ class CommentDetailView(View):
             }
         )
 
+
 class CommentUpdateView(View):
 
     def get(self, request, pk):
+
         comment = get_object_or_404(
             Comment,
             pk=pk,
@@ -71,11 +104,12 @@ class CommentUpdateView(View):
             'comments/comment_form.html',
             {
                 'comment': comment,
-                'post': comment.post,
+                'post': comment.post
             }
         )
 
     def post(self, request, pk):
+
         comment = get_object_or_404(
             Comment,
             pk=pk,
@@ -85,15 +119,19 @@ class CommentUpdateView(View):
         content = request.POST.get('content')
 
         comment.content = content
+
         comment.save()
 
         return redirect(
             'comment_detail',
             pk=comment.pk
         )
+
+
 class CommentDeleteView(View):
 
     def get(self, request, pk):
+
         comment = get_object_or_404(
             Comment,
             pk=pk,
@@ -109,6 +147,7 @@ class CommentDeleteView(View):
         )
 
     def post(self, request, pk):
+
         comment = get_object_or_404(
             Comment,
             pk=pk,

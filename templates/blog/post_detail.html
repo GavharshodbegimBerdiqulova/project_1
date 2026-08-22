@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ post.title }}</title>
+    <title>{{ post.title }} | Blog</title>
 
     <style>
         * {
@@ -13,9 +13,9 @@
 
         body {
             margin: 0;
-            font-family: Inter, Arial, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             background: #0f1117;
-            color: #f5f5f5;
+            color: #ffffff;
         }
 
         a {
@@ -24,146 +24,379 @@
         }
 
         .navbar {
-            padding: 20px 7%;
-            border-bottom: 1px solid #252936;
+            height: 80px;
+            border-bottom: 1px solid #292d38;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
         }
 
         .logo {
-            font-size: 24px;
-            font-weight: 800;
+            font-size: 25px;
+            font-weight: bold;
         }
 
         .logo span {
             color: #7c5cff;
         }
 
+        .back-btn {
+            background: #22252f;
+            padding: 10px 18px;
+            border-radius: 8px;
+            color: #ddd;
+        }
+
+        .back-btn:hover {
+            background: #303440;
+        }
+
         .container {
-            width: 80%;
-            max-width: 900px;
+            width: 850px;
+            max-width: 90%;
             margin: 60px auto;
         }
 
-        .back {
-            color: #999eae;
-            font-size: 14px;
+        .post {
+            background: #181b24;
+            border: 1px solid #292d38;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .post-content {
+            padding: 35px;
         }
 
         .category {
             display: inline-block;
-            margin-top: 35px;
-            color: #9b87ff;
-            font-size: 14px;
-            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #29233f;
+            color: #a78bfa;
+            font-size: 13px;
+            margin-bottom: 15px;
         }
 
         h1 {
-            font-size: 52px;
-            line-height: 1.1;
-            margin: 15px 0;
+            font-size: 42px;
+            margin: 10px 0 15px;
         }
 
         .meta {
-            color: #858a99;
-            margin-bottom: 35px;
-        }
-
-        .hero-image {
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
-            border-radius: 20px;
-            margin-bottom: 40px;
+            color: #858b9b;
+            margin-bottom: 30px;
         }
 
         .content {
-            font-size: 18px;
-            line-height: 1.9;
-            color: #c6c9d3;
+            color: #c5c9d3;
+            font-size: 17px;
+            line-height: 1.8;
             white-space: pre-line;
         }
 
-        .actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 45px;
+        .divider {
+            height: 1px;
+            background: #292d38;
+            margin: 40px 0;
         }
 
-        .btn {
-            padding: 11px 18px;
+        /* COMMENTS */
+
+        .comments-section {
+            background: #181b24;
+            border: 1px solid #292d38;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .comments-title {
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .comment {
+            background: #20232d;
+            border: 1px solid #303440;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .comment-date {
+            font-size: 12px;
+            color: #777d8d;
+            margin-bottom: 12px;
+        }
+
+        .comment-text {
+            color: #c5c9d3;
+            line-height: 1.6;
+        }
+
+        .no-comments {
+            color: #777d8d;
+            margin-bottom: 25px;
+        }
+
+        .comment-form {
+            margin-top: 30px;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            min-height: 130px;
+            resize: vertical;
+
+            padding: 15px;
+
+            background: #20232d;
+            border: 1px solid #353945;
             border-radius: 10px;
-            border: 1px solid #303441;
-            background: #191c25;
+
             color: white;
+            font-size: 15px;
         }
 
-        .btn-primary {
-            background: #7c5cff;
+        .comment-form textarea:focus {
+            outline: none;
             border-color: #7c5cff;
+        }
+
+        .comment-form button {
+            margin-top: 12px;
+
+            background: #7c5cff;
+            color: white;
+
+            border: none;
+            border-radius: 8px;
+
+            padding: 12px 22px;
+
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .comment-form button:hover {
+            background: #6848ed;
+        }
+
+        .login-message {
+            color: #9298a8;
+            margin-top: 25px;
+        }
+
+        .login-message a {
+            color: #9b7cff;
+        }
+
+        .comment-actions {
+            margin-top: 12px;
+        }
+
+        .comment-actions a {
+            color: #9b7cff;
+            font-size: 13px;
+            margin-right: 15px;
+        }
+
+        .comment-actions a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            .post-content {
+                padding: 22px;
+            }
+
+            .comments-section {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 
+
 <body>
 
-<nav class="navbar">
-    <a href="{% url 'blog:post_list' %}" class="logo">
-        Blog<span>.</span>
-    </a>
-</nav>
+    <!-- NAVBAR -->
 
-<main class="container">
+    <nav class="navbar">
 
-    <a href="{% url 'blog:post_list' %}" class="back">
-        ← Back to blog
-    </a>
+        <a href="{% url 'blog:post_list' %}" class="logo">
+            Blog<span>.</span>
+        </a>
 
-    {% if post.category %}
-        <div class="category">
-            {{ post.category.name }}
-        </div>
-    {% endif %}
+        <a href="{% url 'blog:post_list' %}" class="back-btn">
+            ← Back to Blog
+        </a>
 
-    <h1>{{ post.title }}</h1>
+    </nav>
 
-    <div class="meta">
-        By {{ post.author.username }}
-        ·
-        {{ post.created_at|date:"d M Y" }}
-    </div>
 
-    {% if post.image %}
-        <img
-            src="{{ post.image.url }}"
-            alt="{{ post.title }}"
-            class="hero-image"
-        >
-    {% endif %}
+    <main class="container">
 
-    <div class="content">
-        {{ post.content }}
-    </div>
+        <!-- POST -->
 
-    {% if user == post.author %}
-        <div class="actions">
+        <article class="post">
 
-            <a
-                href="{% url 'blog:post_update' slug=post.slug %}"
-                class="btn btn-primary"
-            >
-                Edit post
-            </a>
+            {% if post.image %}
+                <img
+                    src="{{ post.image.url }}"
+                    alt="{{ post.title }}"
+                    class="post-image"
+                >
+            {% endif %}
 
-            <a
-                href="{% url 'blog:post_delete' slug=post.slug %}"
-                class="btn"
-            >
-                Delete
-            </a>
 
-        </div>
-    {% endif %}
+            <div class="post-content">
 
-</main>
+                {% if post.category %}
+                    <span class="category">
+                        {{ post.category.name }}
+                    </span>
+                {% endif %}
+
+
+                <h1>
+                    {{ post.title }}
+                </h1>
+
+
+                <div class="meta">
+                    By {{ post.author.username }}
+                    ·
+                    {{ post.created_at|date:"d M Y" }}
+                </div>
+
+
+                <div class="content">
+                    {{ post.content }}
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- COMMENTS -->
+
+        <section class="comments-section">
+
+            <h2 class="comments-title">
+                💬 Comments
+            </h2>
+
+
+            {% for comment in post.comments.all %}
+
+                <div class="comment">
+
+                    <div class="comment-author">
+                        {{ comment.author.username }}
+                    </div>
+
+
+                    <div class="comment-date">
+                        {{ comment.created_at|date:"d M Y, H:i" }}
+                    </div>
+
+
+                    <div class="comment-text">
+                        {{ comment.content }}
+                    </div>
+
+
+                    {% if user == comment.author %}
+
+                        <div class="comment-actions">
+
+                            <a href="{% url 'comment_update' pk=comment.id %}">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'comment_delete' pk=comment.id %}">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p class="no-comments">
+                    No comments yet. Be the first to comment!
+                </p>
+
+            {% endfor %}
+
+
+            <!-- ADD COMMENT -->
+
+            {% if user.is_authenticated %}
+
+                <div class="comment-form">
+
+                    <form
+                        method="POST"
+                        action="{% url 'comment_create' post_id=post.id %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <textarea
+                            name="content"
+                            placeholder="Write your comment..."
+                            required
+                        ></textarea>
+
+
+                        <button type="submit">
+                            Add Comment
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <p class="login-message">
+                    You need to
+                    <a href="{% url 'login' %}">
+                        login
+                    </a>
+                    to write a comment.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
 
 </body>
 </html>

@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if comment %}Edit Comment{% else %}Add Comment{% endif %}</title>
+
+    <title>{{ title }}</title>
 
     <style>
         * {
@@ -12,151 +13,133 @@
 
         body {
             margin: 0;
-            min-height: 100vh;
+            font-family: Arial, sans-serif;
             background: #0f1117;
             color: white;
-            font-family: Arial, sans-serif;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
         .container {
-            width: 90%;
-            max-width: 650px;
-        }
-
-        .card {
-            background: #171a22;
-            border: 1px solid #292d39;
-            border-radius: 20px;
-            padding: 32px;
-        }
-
-        .label {
-            color: #8f78ff;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            text-transform: uppercase;
+            width: 700px;
+            max-width: 90%;
+            margin: 60px auto;
         }
 
         h1 {
-            margin: 0 0 8px;
-            font-size: 30px;
+            margin-bottom: 30px;
         }
 
-        .post-title {
-            color: #8f78ff;
-            margin-bottom: 25px;
+        form {
+            background: #181b24;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        form p {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #353945;
+            border-radius: 8px;
+            background: #22252f;
+            color: white;
+            font-size: 15px;
         }
 
         textarea {
-            width: 100%;
             min-height: 180px;
-            padding: 16px;
-
-            background: #101218;
-            border: 1px solid #303441;
-            border-radius: 12px;
-
-            color: white;
-            font-size: 15px;
-            font-family: inherit;
-
             resize: vertical;
-            outline: none;
         }
 
-        textarea:focus {
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
             border-color: #7c5cff;
         }
 
-        .actions {
+        .buttons {
             display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
+            gap: 12px;
+            margin-top: 25px;
         }
 
-        .btn {
-            padding: 11px 18px;
-            border-radius: 10px;
-            border: 1px solid #303441;
-
-            background: #191c25;
-            color: white;
-
+        button,
+        .cancel {
+            padding: 12px 22px;
+            border-radius: 8px;
+            border: none;
             text-decoration: none;
             cursor: pointer;
+            font-size: 15px;
         }
 
-        .btn-primary {
+        button {
             background: #7c5cff;
-            border-color: #7c5cff;
+            color: white;
+        }
+
+        button:hover {
+            background: #6848ed;
+        }
+
+        .cancel {
+            background: #292d38;
+            color: white;
+        }
+
+        .cancel:hover {
+            background: #353945;
+        }
+
+        .errorlist {
+            color: #ff6b6b;
+            list-style: none;
+            padding: 0;
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <div class="card">
+        <h1>{{ title }}</h1>
 
-        <div class="label">
-            Comment
-        </div>
-
-        <h1>
-            {% if comment %}
-                Edit Comment
-            {% else %}
-                Write a Comment
-            {% endif %}
-        </h1>
-
-        <div class="post-title">
-            {{ post.title }}
-        </div>
-
-        <form method="POST">
+        <form method="POST" enctype="multipart/form-data">
 
             {% csrf_token %}
 
-            <textarea
-                name="content"
-                placeholder="Write your comment..."
-                required
-            >{% if comment %}{{ comment.content }}{% endif %}</textarea>
+            {{ form.as_p }}
 
-            <div class="actions">
+            <div class="buttons">
+
+                <button type="submit">
+                    Save Post
+                </button>
 
                 <a
-                    href="{% url 'comment_list' post_id=post.id %}"
-                    class="btn"
+                    href="{% url 'blog:post_list' %}"
+                    class="cancel"
                 >
                     Cancel
                 </a>
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                >
-                    {% if comment %}
-                        Update Comment
-                    {% else %}
-                        Post Comment
-                    {% endif %}
-                </button>
 
             </div>
 
         </form>
 
     </div>
-
-</div>
 
 </body>
 </html>

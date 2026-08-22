@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f1117;
+            color: white;
+        }
+
+        nav {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            border-bottom: 1px solid #292d38;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #7c5cff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 100px auto;
+            padding: 0 30px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #7c5cff;
+        }
+
+        .hero p {
+            color: #999;
+            font-size: 20px;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .primary {
+            background: #7c5cff;
+            color: white;
+        }
+
+        .secondary {
+            background: #22252f;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #6848ed;
+        }
+
+        .secondary:hover {
+            background: #303440;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            Blog<span>.</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'core:home' %}">
+                Home
+            </a>
+
+            <a href="{% url 'blog:post_list' %}">
+                Blog
+            </a>
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <h1>
+            Share your <span>ideas.</span>
+        </h1>
+
+        <p>
+            Read interesting articles, share your thoughts
+            and communicate with other people through comments.
+        </p>
+
+        <div class="buttons">
+
+            <a
+                href="{% url 'blog:post_list' %}"
+                class="btn primary"
+            >
+                Explore Blog
+            </a>
+
+            <a
+                href="{% url 'blog:post_create' %}"
+                class="btn secondary"
+            >
+                Create Post
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

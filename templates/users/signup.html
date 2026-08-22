@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | Blog{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-card wide">
+
+        <div class="auth-header">
+            <div class="auth-icon">B</div>
+
+            <h1>Create your account</h1>
+
+            <p>
+                Blog platformasiga qo‘shiling va o‘z hikoyalaringizni
+                dunyo bilan baham ko‘ring.
+            </p>
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="non-field-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="help-text">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="field-error">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="submit-button">
+                Create Account
+            </button>
+        </form>
+
+        <div class="auth-bottom">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
