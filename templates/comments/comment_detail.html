@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Comment Detail</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #0f1117;
+            color: white;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+        }
+
+        .card {
+            background: #171a22;
+            border: 1px solid #292d39;
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .label {
+            color: #8f78ff;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .date {
+            color: #777d8d;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .content {
+            color: #c7cad4;
+            font-size: 17px;
+            line-height: 1.7;
+
+            padding: 20px;
+
+            background: #101218;
+            border-radius: 12px;
+        }
+
+        .post {
+            margin-top: 20px;
+            color: #8f78ff;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+
+            color: #aaaeba;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="label">
+            COMMENT
+        </div>
+
+        <div class="author">
+            {{ comment.author.username }}
+        </div>
+
+        <div class="date">
+            {{ comment.created_at|date:"d M Y, H:i" }}
+        </div>
+
+        <div class="content">
+            {{ comment.content }}
+        </div>
+
+        <div class="post">
+            Post: {{ comment.post.title }}
+        </div>
+
+        <a
+            href="{% url 'comment_list' post_id=comment.post.id %}"
+            class="back"
+        >
+            ← Back to comments
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

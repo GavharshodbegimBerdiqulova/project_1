@@ -1,0 +1,381 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: #0f1117;
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            border-bottom: 1px solid #252936;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #11131a;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #7c5cff;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 17px;
+            border-radius: 10px;
+            border: 1px solid #303441;
+            background: #191c25;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #7c5cff;
+            border-color: #7c5cff;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1250px;
+            margin: 50px auto;
+        }
+
+        .hero {
+            margin-bottom: 35px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #999eae;
+            font-size: 17px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .search {
+            flex: 1;
+            min-width: 220px;
+            padding: 13px 16px;
+            background: #191c25;
+            border: 1px solid #303441;
+            border-radius: 10px;
+            color: white;
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: #7c5cff;
+        }
+
+        .categories {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .category {
+            padding: 8px 14px;
+            background: #191c25;
+            border: 1px solid #303441;
+            border-radius: 30px;
+            color: #b8bdcc;
+            font-size: 13px;
+        }
+
+        .category:hover {
+            border-color: #7c5cff;
+            color: white;
+        }
+
+        .posts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: #171a22;
+            border: 1px solid #282c38;
+            border-radius: 18px;
+            overflow: hidden;
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #7c5cff;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #222631;
+        }
+
+        .no-image {
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #707586;
+            background: #20232d;
+        }
+
+        .card-body {
+            padding: 22px;
+        }
+
+        .category-label {
+            color: #8f78ff;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .card h2 {
+            margin: 10px 0;
+            font-size: 21px;
+        }
+
+        .card p {
+            color: #999eae;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .read-more {
+            color: #a18fff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 45px;
+        }
+
+        .page {
+            padding: 10px 14px;
+            border-radius: 9px;
+            background: #191c25;
+            border: 1px solid #303441;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 80px 20px;
+            color: #858a9a;
+        }
+
+        @media (max-width: 900px) {
+            .posts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .posts {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .container {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'blog:post_list' %}" class="logo">
+        Blog<span>.</span>
+    </a>
+
+    <div class="nav-right">
+        {% if user.is_authenticated %}
+            <a href="{% url 'blog:post_create' %}" class="btn btn-primary">
+                + New Post
+            </a>
+        {% endif %}
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Discover ideas.</h1>
+        <p>Read, explore and share interesting stories.</p>
+    </section>
+
+    <form method="GET" class="filters">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search posts..."
+            class="search"
+        >
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+    </form>
+
+    <div class="categories">
+        <a href="{% url 'blog:post_list' %}" class="category">
+            All
+        </a>
+
+        {% for category in categories %}
+            <a
+                href="?category={{ category.slug }}"
+                class="category"
+            >
+                {{ category.name }}
+            </a>
+        {% endfor %}
+    </div>
+
+    {% if page_obj.object_list %}
+
+        <section class="posts">
+
+            {% for post in page_obj %}
+                <article class="card">
+
+                    {% if post.image %}
+                        <img
+                            src="{{ post.image.url }}"
+                            alt="{{ post.title }}"
+                            class="card-image"
+                        >
+                    {% else %}
+                        <div class="no-image">
+                            No image
+                        </div>
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        {% if post.category %}
+                            <div class="category-label">
+                                {{ post.category.name }}
+                            </div>
+                        {% endif %}
+
+                        <h2>{{ post.title }}</h2>
+
+                        <p>
+                            {{ post.content|truncatewords:25 }}
+                        </p>
+
+                        <a
+                            href="{% url 'blog:post_detail' slug=post.slug %}"
+                            class="read-more"
+                        >
+                            Read article →
+                        </a>
+
+                    </div>
+
+                </article>
+            {% endfor %}
+
+        </section>
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No posts found</h2>
+            <p>Try another search or category.</p>
+        </div>
+
+    {% endif %}
+
+    {% if page_obj.has_other_pages %}
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+                <a
+                    class="page"
+                    href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}"
+                >
+                    ←
+                </a>
+            {% endif %}
+
+            <span class="page">
+                {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a
+                    class="page"
+                    href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}"
+                >
+                    →
+                </a>
+            {% endif %}
+
+        </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

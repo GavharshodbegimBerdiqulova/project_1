@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Delete {{ post.title }}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: Inter, Arial, sans-serif;
+            background: #0f1117;
+            color: white;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+            background: #171a22;
+            border: 1px solid #282c38;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+            background: #2a2024;
+
+            font-size: 25px;
+        }
+
+        h1 {
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #969baa;
+            line-height: 1.6;
+        }
+
+        .post-title {
+            color: white;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid #303441;
+            background: #191c25;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background: #c94b5b;
+            border-color: #c94b5b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="icon">
+        !
+    </div>
+
+    <h1>Delete post?</h1>
+
+    <p>
+        Are you sure you want to delete
+        <span class="post-title">
+            "{{ post.title }}"
+        </span>?
+        This action cannot be undone.
+    </p>
+
+    <div class="actions">
+
+        <a
+            href="{% url 'blog:post_detail' slug=post.slug %}"
+            class="btn"
+        >
+            Cancel
+        </a>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="btn btn-danger"
+            >
+                Delete
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

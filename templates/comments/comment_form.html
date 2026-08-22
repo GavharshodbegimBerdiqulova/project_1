@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Comment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0f1117;
+            color: white;
+            font-family: Arial, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .card {
+            background: #171a22;
+            border: 1px solid #292d39;
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .post-title {
+            color: #8f78ff;
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            resize: vertical;
+
+            padding: 15px;
+
+            background: #101218;
+            border: 1px solid #303441;
+            border-radius: 12px;
+
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #7c5cff;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 11px 18px;
+            border-radius: 10px;
+            border: 1px solid #303441;
+            background: #191c25;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #7c5cff;
+            border-color: #7c5cff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Write a comment</h1>
+
+        <div class="post-title">
+            {{ post.title }}
+        </div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <textarea
+                name="content"
+                placeholder="Write your comment..."
+                required
+            ></textarea>
+
+            <div class="actions">
+
+                <a
+                    href="{% url 'blog:post_detail' slug=post.slug %}"
+                    class="btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Post Comment
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

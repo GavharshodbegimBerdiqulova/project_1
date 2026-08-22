@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Comments</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0f1117;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 60px auto;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .post-title {
+            color: #8f78ff;
+            margin-bottom: 30px;
+        }
+
+        .comment {
+            background: #171a22;
+            border: 1px solid #292d39;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .author {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .date {
+            color: #777d8d;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .content {
+            color: #c7cad4;
+            line-height: 1.6;
+        }
+
+        .empty {
+            padding: 40px;
+            text-align: center;
+            color: #858a9a;
+            background: #171a22;
+            border-radius: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 18px;
+            background: #7c5cff;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Comments</h1>
+
+    <div class="post-title">
+        {{ post.title }}
+    </div>
+
+    {% if comments %}
+
+        {% for comment in comments %}
+
+            <div class="comment">
+
+                <div class="author">
+                    {{ comment.author.username }}
+                </div>
+
+                <div class="date">
+                    {{ comment.created_at|date:"d M Y, H:i" }}
+                </div>
+
+                <div class="content">
+                    {{ comment.content }}
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            No comments yet.
+        </div>
+
+    {% endif %}
+
+    <a
+        href="{% url 'comment_create' post_id=post.id %}"
+        class="btn"
+    >
+        + Add Comment
+    </a>
+
+</div>
+
+</body>
+</html>
