@@ -107,12 +107,15 @@
             Post: {{ comment.post.title }}
         </div>
 
-        <a
-            href="{% url 'comment_list' post_id=comment.post.id %}"
-            class="back"
-        >
-            ← Back to comments
-        </a>
+       <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <a href="javascript:history.back()" class="btn">
+                ← Orqaga
+            </a>
+
+            <a href="{% url 'comment_update' pk=comment.pk %}" class="btn btn-primary">
+                Izohni tahrirlash (Saqlash)
+            </a>
+        </div>
 
     </div>
 

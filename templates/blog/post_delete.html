@@ -98,14 +98,14 @@
         !
     </div>
 
-    <h1>Delete post?</h1>
+    <h1>Postni o'chirish</h1>
 
     <p>
-        Are you sure you want to delete
+        Haqiqatan ham ushbu postni o'chirmoqchimisiz?
         <span class="post-title">
             "{{ post.title }}"
         </span>?
-        This action cannot be undone.
+        Bu amalni qaytarib bo'lmaydi.
     </p>
 
     <div class="actions">
@@ -114,7 +114,7 @@
             href="{% url 'blog:post_detail' slug=post.slug %}"
             class="btn"
         >
-            Cancel
+            Qaytish
         </a>
 
         <form method="POST">
@@ -124,7 +124,7 @@
                 type="submit"
                 class="btn btn-danger"
             >
-                Delete
+                O'chirish
             </button>
         </form>
 

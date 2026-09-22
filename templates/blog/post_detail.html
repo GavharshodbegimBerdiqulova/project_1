@@ -248,7 +248,7 @@
         </a>
 
         <a href="{% url 'blog:post_list' %}" class="back-btn">
-            ← Back to Blog
+            ← Blogga qaytish
         </a>
 
     </nav>
@@ -332,11 +332,11 @@
                         <div class="comment-actions">
 
                             <a href="{% url 'comment_update' pk=comment.id %}">
-                                Edit
+                                Tahrirlash
                             </a>
 
                             <a href="{% url 'comment_delete' pk=comment.id %}">
-                                Delete
+                                O'chirish
                             </a>
 
                         </div>
@@ -348,7 +348,7 @@
             {% empty %}
 
                 <p class="no-comments">
-                    No comments yet. Be the first to comment!
+                    Hali hech qanday izoh yo'q. Birinchi bo'lib izoh qoldiring!” 😊
                 </p>
 
             {% endfor %}
@@ -375,7 +375,7 @@
 
 
                         <button type="submit">
-                            Add Comment
+                            Komment qo'shish
                         </button>
 
                     </form>
@@ -385,11 +385,11 @@
             {% else %}
 
                 <p class="login-message">
-                    You need to
+                    Siz ... qilishingiz kerak
                     <a href="{% url 'login' %}">
                         login
                     </a>
-                    to write a comment.
+                    koment yozish
                 </p>
 
             {% endif %}

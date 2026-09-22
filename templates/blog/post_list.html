@@ -239,17 +239,24 @@
     </style>
 </head>
 
+</head>
+
 <body>
 
 <nav class="navbar">
-    <a href="{% url 'blog:post_list' %}" class="logo">
-        Blog<span>.</span>
-    </a>
+    <div class="nav-left">
+        <a href="{% url 'blog:post_list' %}" class="logo">
+            Blog<span>.</span>
+        </a>
+        <a href="javascript:history.back()" class="back-btn">
+            &larr; Ortga
+        </a>
+    </div>
 
     <div class="nav-right">
         {% if user.is_authenticated %}
             <a href="{% url 'blog:post_create' %}" class="btn btn-primary">
-                + New Post
+                + Post qo'shish
             </a>
         {% endif %}
     </div>
@@ -258,8 +265,8 @@
 <main class="container">
 
     <section class="hero">
-        <h1>Discover ideas.</h1>
-        <p>Read, explore and share interesting stories.</p>
+        <h1>Yangi g'oyalarni kashf eting.</h1>
+        <p>Qiziqarli hikoyalarni o'qing, kashf eting va boshqalar bilan ulashing..</p>
     </section>
 
     <form method="GET" class="filters">
@@ -272,7 +279,7 @@
         >
 
         <button type="submit" class="btn btn-primary">
-            Search
+            Qidiruv
         </button>
     </form>
 
@@ -328,7 +335,7 @@
                             href="{% url 'blog:post_detail' slug=post.slug %}"
                             class="read-more"
                         >
-                            Read article →
+                            Maqolani O'qish →
                         </a>
 
                     </div>
@@ -341,8 +348,8 @@
     {% else %}
 
         <div class="empty">
-            <h2>No posts found</h2>
-            <p>Try another search or category.</p>
+            <h2>Hech qanday post topilmadi.</h2>
+            <p>Boshqa qidiruv yoki kategoriyani sinab ko'ring.</p>
         </div>
 
     {% endif %}

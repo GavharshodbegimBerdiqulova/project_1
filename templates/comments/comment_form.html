@@ -93,7 +93,7 @@
 
     <div class="card">
 
-        <h1>Write a comment</h1>
+        <h1>Koment qoldirish</h1>
 
         <div class="post-title">
             {{ post.title }}
@@ -115,15 +115,20 @@
                     href="{% url 'blog:post_detail' slug=post.slug %}"
                     class="btn"
                 >
-                    Cancel
+                    Qaytish
                 </a>
 
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                >
-                    Post Comment
-                </button>
+                <div class="actions">
+
+                    <a href="javascript:history.back()" class="btn">
+                        &larr; Orqaga qaytish
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Izoh qoldirish
+                    </button>
+
+                </div>
 
             </div>
 

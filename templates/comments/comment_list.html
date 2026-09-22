@@ -112,7 +112,7 @@
     {% else %}
 
         <div class="empty">
-            No comments yet.
+            Kommentlar mavjud emas. Siz birinchi bo'lib izoh qoldirishingiz mumkin.
         </div>
 
     {% endif %}
@@ -121,9 +121,15 @@
         href="{% url 'comment_create' post_id=post.id %}"
         class="btn"
     >
-        + Add Comment
+        + Izoh qoldirish
     </a>
-
+    
+    <a
+        href="{% url 'blog:post_detail' slug=post.slug %}"
+        class="btn"
+    >
+        ← Orqaga
+    </a>
 </div>
 
 </body>

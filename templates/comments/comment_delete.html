@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Comment</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0f1117;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container { width: 90%; max-width: 500px; }
+        .card {
+            background: #171a22;
+            border: 1px solid #292d39;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+        .text { font-size: 18px; margin-bottom: 25px; color: #c7cad4; }
+        .actions { display: flex; justify-content: space-around; gap: 15px; }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid #303441;
+            background: #191c25;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .btn-danger {
+            background: #ff4d4d;
+            border-color: #ff4d4d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>Izohni o'chirish</h2>
+        <p class="text">Rostdan ham ushbu izohni o'chirib tashlamoqchimisiz?</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="actions">
+                <a href="{% url 'comment_detail' pk=comment.pk %}" class="btn">Bekor qilish</a>
+                <button type="submit" class="btn btn-danger">O'chirish</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
